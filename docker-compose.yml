@@ -20,7 +20,7 @@ services:
 
     volumes:
       - dsh_config:/dsh-home
-      - ${DATA_WORKSPACE:-/data/workspace}:/workspace:rw
+      - ${DATA_WORKSPACE:-/data/workspace}:/workspace
 
     healthcheck:
       test:
