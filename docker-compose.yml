@@ -1,0 +1,41 @@
+services:
+  deepseek-harness:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        DSH_VERSION: ${DSH_VERSION:-0.3.0-rc.3}
+
+    restart: unless-stopped
+    init: true
+
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+      DSH_HOME: /dsh-home
+      HOME: /home/node
+      PUBLIC_HOST: ${PUBLIC_HOST}
+
+    expose:
+      - "3080"
+
+    volumes:
+      - dsh_config:/dsh-home
+      - dsh_workspace:/workspace
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  dsh_config:
+  dsh_workspace:
