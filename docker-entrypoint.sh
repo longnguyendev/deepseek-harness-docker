@@ -1,8 +1,13 @@
+
 #!/bin/bash
 set -e
 
 : "${PUBLIC_HOST:?PUBLIC_HOST is required}"
 
+# Initialize Playwright MCP configuration
+/app/init-playwright.sh
+
+# Start DeepSeek Harness
 dsh web \
   --no-open \
   --host 127.0.0.1 \
@@ -12,6 +17,7 @@ dsh web \
 
 DSH_PID=$!
 
+# Start reverse proxy
 node /app/proxy.mjs &
 PROXY_PID=$!
 

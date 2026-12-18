@@ -1,3 +1,4 @@
+
 FROM node:24-bookworm-slim
 
 ARG DSH_VERSION=0.3.0-rc.3
@@ -14,12 +15,17 @@ RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" pnpm playwright @playwright
     && mkdir -p /dsh-home /workspace /app /ms-playwright \
     && chown -R node:node /dsh-home /workspace /app /ms-playwright
 
-COPY docker-entrypoint.sh /app/docker-entrypoint.sh
-COPY proxy.mjs /app/proxy.mjs
+COPY --chown=node:node docker-entrypoint.sh /app/docker-entrypoint.sh
+COPY --chown=node:node proxy.mjs /app/proxy.mjs
+COPY --chown=node:node init-playwright.sh /app/init-playwright.sh
+COPY --chown=node:node playwright.patch.yml /app/playwright.patch.yml
 
-RUN chmod +x /app/docker-entrypoint.sh
+RUN chmod +x \
+    /app/docker-entrypoint.sh \
+    /app/init-playwright.sh
 
 WORKDIR /workspace
+
 USER node
 
 EXPOSE 3080

@@ -1,0 +1,16 @@
+
+- insert:
+    - id: mcp-playwright
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: playwright
+        transport: stdio
+        command: node
+        args:
+          - /usr/local/lib/node_modules/@playwright/mcp/cli.js
+          - --headless
+        cwd: /workspace
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false
