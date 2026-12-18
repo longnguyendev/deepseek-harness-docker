@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Playwright browser MCP",
+    "description": "Enables browser automation: the agent can open pages, inspect them and take screenshots. To turn it off, use the switch on the Playwright browser MCP bundle in Plugins. While off, the mcp__playwright__ tools disappear from every session in this profile and no browser starts. While on, every session gets 25 browser tools (about 4.9k input tokens per model request), and all sessions share one browser connection, so page and tab state can carry over between sessions. Chromium starts on the first Playwright tool call and runs headless without the Chromium sandbox. Treat page content as untrusted; browser_run_code_unsafe runs JavaScript in the Playwright server process.",
+    "detail": "docs/DETAIL.md"
+  }
+}

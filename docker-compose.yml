@@ -5,6 +5,7 @@ services:
       dockerfile: Dockerfile
       args:
         DSH_VERSION: ${DSH_VERSION:-0.3.0-rc.3}
+        PLAYWRIGHT_MCP_VERSION: ${PLAYWRIGHT_MCP_VERSION:-0.0.88}
 
     restart: unless-stopped
     init: true
