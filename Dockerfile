@@ -7,7 +7,7 @@ ENV NODE_ENV=production \
     DSH_HOME=/dsh-home \
     HOME=/home/node
 
-RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" \
+RUN npm install -g "@deepseek-ai/dsh@${DSH_VERSION}" pnpm \
     && npm cache clean --force \
     && mkdir -p /dsh-home /workspace /app \
     && chown -R node:node /dsh-home /workspace /app
