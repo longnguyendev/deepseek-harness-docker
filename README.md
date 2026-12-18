@@ -35,7 +35,7 @@ The Playwright MCP server is packaged as the DSH bundle `@local/dsh-playwright-m
 - All sessions share the MCP server's browser connection, so page and tab state can carry over between sessions.
 - If the bundle is removed from Plugins after it has been seeded, the marker prevents an automatic reinstall on restart. To reinstall it, delete the marker and restart the container, or install the bundle again from the source path.
 
-The Dockerfile installs Chromium with the Playwright that ships inside `@playwright/mcp` (via `/usr/local/lib/node_modules/@playwright/mcp/node_modules/playwright/cli.js`). The bundle omits `--executable-path`, so Playwright resolves the matching browser automatically; no Chromium revision is hardcoded. The Dockerfile checks that the nested CLI path exists before installing, which fails early if the npm layout changes.
+The Dockerfile installs Chromium with the Playwright that ships inside `@playwright/mcp` (via `/usr/local/lib/node_modules/@playwright/mcp/node_modules/playwright/cli.js`). The bundle omits `--executable-path` and passes `--browser chromium`, so the MCP server uses the installed Chromium instead of looking for a Google Chrome channel; no Chromium revision is hardcoded. Without `--browser chromium`, the MCP server defaults to the Chrome channel and fails when Chrome is not installed. The Dockerfile checks that the nested CLI path exists before installing, which fails early if the npm layout changes.
 
 The bundle declares `engines.dsh: ^0.3.0-rc.3`. DSH refuses to load it on a DSH version outside that range and reports the skipped bundle at startup. Widen the range only after testing the new DSH release. To upgrade:
 

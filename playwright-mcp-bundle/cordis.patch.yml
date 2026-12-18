@@ -9,6 +9,8 @@
           - /usr/local/lib/node_modules/@playwright/mcp/cli.js
           - --headless
           - --no-sandbox
+          - --browser
+          - chromium
         cwd: /workspace
         env:
           PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
