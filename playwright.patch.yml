@@ -1,4 +1,3 @@
-
 - insert:
     - id: mcp-playwright
       name: "@deepseek-ai/dsh-mcp-client"
@@ -9,6 +8,8 @@
         args:
           - /usr/local/lib/node_modules/@playwright/mcp/cli.js
           - --headless
+          - --executable-path
+          - /ms-playwright/chromium-1260/chrome-linux64/chrome
         cwd: /workspace
         env:
           PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
