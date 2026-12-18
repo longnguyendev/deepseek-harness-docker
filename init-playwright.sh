@@ -1,6 +1,6 @@
 
-#!/bin/bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
 PROFILE_DIR="/dsh-home/profiles/web"
 PATCH_FILE="$PROFILE_DIR/cordis.patch.yml"
