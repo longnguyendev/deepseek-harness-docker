@@ -11,41 +11,27 @@ touch "$PATCH_FILE"
 
 TEMP_FILE="$(mktemp)"
 
-# Remove the previous managed Playwright insertion block.
-awk '
-  /^- insert:$/ {
-    in_insert = 1
-    insert_block = $0 ORS
-    next
-  }
+# Remove the existing top-level MCP Playwright patch.
+node - "$PATCH_FILE" "$TEMP_FILE" <<'NODE'
+const fs = require("fs");
 
-  in_insert {
-    insert_block = insert_block $0 ORS
+const [input, output] = process.argv.slice(2);
+const content = fs.readFileSync(input, "utf8");
 
-    if ($0 ~ /^        failOnStartupError:/) {
-      if (insert_block ~ /id: mcp-playwright/) {
-        in_insert = 0
-        insert_block = ""
-      } else {
-        printf "%s", insert_block
-        insert_block = ""
-        in_insert = 0
-      }
-    }
-    next
-  }
+const blocks = content.split(/(?=^- )/m);
 
-  { print }
-  END {
-    if (insert_block != "") printf "%s", insert_block
-  }
-' "$PATCH_FILE" > "$TEMP_FILE"
+const filtered = blocks.filter(block =>
+  !/^\s*id:\s*mcp-playwright\s*$/m.test(block)
+);
 
-# Append the current Docker image configuration.
+fs.writeFileSync(output, filtered.join(""));
+NODE
+
+# Preserve all other profile settings and append the latest MCP config.
 {
-  cat "$TEMP_FILE"
-  echo ""
-  cat "$PLAYWRIGHT_PATCH"
+    cat "$TEMP_FILE"
+    echo ""
+    cat "$PLAYWRIGHT_PATCH"
 } > "$PATCH_FILE"
 
 rm -f "$TEMP_FILE"
